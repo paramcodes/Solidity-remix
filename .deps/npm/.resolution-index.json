@@ -1,0 +1,36 @@
+{
+  "SimpleStorage.sol": {
+    "__sources__": {
+      "SimpleStorage.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity 0.8.19;\n\ncontract SimpleStorage{\n    uint256 public favoriteNumber;\n\n    uint256[] listofFavoriteNumbers;\n\n    struct Person{\n        uint256 favoriteNumber;\n        string name;\n    }\n\n    mapping(string => uint256) public nameToFavoriteNumber;\n\n    Person public myFriend = Person(7,\"Santosh\");\n    Person public myFriend2 = Person({favoriteNumber:8,name:\"Raju\"});\n\n    Person[] public Friend;\n    \n\n    function store(uint256 _favoriteNumber) public {\n        favoriteNumber = _favoriteNumber;\n        // favoriteNumber++;\n    }\n\n    function retrieve() public view returns(uint256){\n        return favoriteNumber;\n    }\n\n    function addPerson(string memory _name,uint256 _favoriteNumber)public{\n        Person memory newPerson = Person({favoriteNumber:_favoriteNumber,name:_name});\n        Friend.push(newPerson);\n        nameToFavoriteNumber[_name] = _favoriteNumber;\n    }\n}",
+        "file": "SimpleStorage.sol"
+      }
+    }
+  },
+  "contracts/StorageFactory.sol": {
+    "./SimpleStorage.sol": "contracts/SimpleStorage.sol",
+    "__sources__": {
+      "contracts/StorageFactory.sol": {
+        "content": "// SPDX-License-Identifier: MIT\n\npragma solidity ^0.8.18;\n\nimport \"./SimpleStorage.sol\";\n\n// import { SimpleStorage } from \"./SimpleStorage.sol\"; for importing some selective contracts\n\ncontract StorageFactory{\n\n    // SimpleStorage public simpleStorage;\n    SimpleStorage[] public listofSimpleStorageContracts;\n\n    function createSimpleStorage()public{\n        // simpleStorage = new SimpleStorage();\n        // address[] public listofSimpleStorageAddresses;\n        SimpleStorage newSimpleStorageContract = new SimpleStorage();\n        listofSimpleStorageContracts.push(newSimpleStorageContract);\n    }\n\n    function sfStore(uint256 _simpleStorageIndex,uint256 _newSimpleStorageNumber)public{\n        SimpleStorage mySimpleStorage = listofSimpleStorageContracts[_simpleStorageIndex];\n        mySimpleStorage.store(_newSimpleStorageNumber);\n    }\n\n    function sfGet(uint256 _simpleStorageIndex) public view returns(uint256){\n        SimpleStorage mySimpleStorage = listofSimpleStorageContracts[_simpleStorageIndex];\n        return mySimpleStorage.retrieve(); \n    }\n}",
+        "file": "contracts/StorageFactory.sol"
+      },
+      "contracts/SimpleStorage.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.19;\n\ncontract SimpleStorage{\n    uint256 public favoriteNumber;\n\n    uint256[] listofFavoriteNumbers;\n\n    struct Person{\n        uint256 favoriteNumber;\n        string name;\n    }\n\n    mapping(string => uint256) public nameToFavoriteNumber;\n\n    Person public myFriend = Person(7,\"Santosh\");\n    Person public myFriend2 = Person({favoriteNumber:8,name:\"Raju\"});\n\n    Person[] public Friend;\n    \n\n    function store(uint256 _favoriteNumber) public {\n        favoriteNumber = _favoriteNumber;\n        // favoriteNumber++;\n    }\n\n    function retrieve() public view returns(uint256){\n        return favoriteNumber;\n    }\n\n    function addPerson(string memory _name,uint256 _favoriteNumber)public{\n        Person memory newPerson = Person({favoriteNumber:_favoriteNumber,name:_name});\n        Friend.push(newPerson);\n        nameToFavoriteNumber[_name] = _favoriteNumber;\n    }\n}",
+        "file": "contracts/SimpleStorage.sol"
+      }
+    }
+  },
+  "contracts/AddFiveStorage.sol": {
+    "contracts/SimpleStorage.sol": "contracts/SimpleStorage.sol",
+    "__sources__": {
+      "contracts/AddFiveStorage.sol": {
+        "content": "// SPDX-License-Identifier: MIT\n\npragma solidity ^0.8.18;\n\nimport { SimpleStorage } from \"contracts/SimpleStorage.sol\";\n\ncontract AddFiveStorage is SimpleStorage{\n    function sayHello() public pure returns(string memory){\n        return \"Hello\";\n    }\n\n    function store(uint256 _newNumber)public override {\n        favoriteNumber = _newNumber + 5;\n    }\n}",
+        "file": "contracts/AddFiveStorage.sol"
+      },
+      "contracts/SimpleStorage.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.19;\n\ncontract SimpleStorage{\n    uint256 public favoriteNumber;\n\n    uint256[] listofFavoriteNumbers;\n\n    struct Person{\n        uint256 favoriteNumber;\n        string name;\n    }\n\n    mapping(string => uint256) public nameToFavoriteNumber;\n\n    Person public myFriend = Person(7,\"Santosh\");\n    Person public myFriend2 = Person({favoriteNumber:8,name:\"Raju\"});\n\n    Person[] public Friend;\n    \n\n    function store(uint256 _favoriteNumber) public virtual {\n        favoriteNumber = _favoriteNumber;\n        // favoriteNumber++;\n    }\n\n    function retrieve() public view returns(uint256){\n        return favoriteNumber;\n    }\n\n    function addPerson(string memory _name,uint256 _favoriteNumber)public{\n        Person memory newPerson = Person({favoriteNumber:_favoriteNumber,name:_name});\n        Friend.push(newPerson);\n        nameToFavoriteNumber[_name] = _favoriteNumber;\n    }\n}",
+        "file": "contracts/SimpleStorage.sol"
+      }
+    }
+  }
+}
